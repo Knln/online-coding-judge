@@ -10,7 +10,7 @@ class Solution:
         length = len(p)
         dictionary = defaultdict(int)
         ordered_dict = defaultdict(int)
-        answer = []
+        answer  = []
 
         for k in range(0, length):
             dictionary[p[k]] += 1

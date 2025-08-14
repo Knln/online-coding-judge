@@ -4,6 +4,7 @@ from typing import List
 class Solution:
     def maximalSquare(self, matrix: List[List[str]]) -> int:
 
+
         m = len(matrix)
         n = len(matrix[0])
         dp = [[0 for _ in range(n)] for _ in range(m)]
