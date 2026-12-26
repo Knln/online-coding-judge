@@ -1,0 +1,22 @@
+#!/bin/bash
+# Usage: cses --number <number>
+
+if [[ $# -ne 2 || $1 != --number || ! $2 =~ ^[0-9]+$ ]]; then
+  printf 'Usage: %s --number <number>\n' "${0##*/}" >&2
+  exit 1
+fi
+
+source_dir=$(cd -- "$(dirname -- "$0")" && pwd) || exit 1
+shopt -s nullglob
+sources=("$source_dir/$2-"*.cc)
+case ${#sources[@]} in
+  0) printf 'No CSES source for problem %s\n' "$2" >&2; exit 1 ;;
+  1) ;;
+  *) printf 'Multiple CSES sources for problem %s\n' "$2" >&2; exit 1 ;;
+esac
+
+build_dir=$(mktemp -d "${TMPDIR:-/tmp}/cses.XXXXXXXX") || exit 1
+trap '/bin/rm -f -- "$build_dir/problem"; rmdir -- "$build_dir"' EXIT
+"${CXX:-c++}" -std=c++17 -DCSES_USE_SHARED_MAIN "$source_dir/main.cc" "${sources[0]}" \
+  -o "$build_dir/problem" || exit $?
+"$build_dir/problem"
