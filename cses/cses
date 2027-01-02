@@ -17,6 +17,6 @@ esac
 
 build_dir=$(mktemp -d "${TMPDIR:-/tmp}/cses.XXXXXXXX") || exit 1
 trap '/bin/rm -f -- "$build_dir/problem"; rmdir -- "$build_dir"' EXIT
-"${CXX:-c++}" -std=c++17 -DCSES_USE_SHARED_MAIN "$source_dir/main.cc" "${sources[0]}" \
+"${CXX:-c++}" -std=c++23 -DCSES_USE_SHARED_MAIN "$source_dir/main.cc" "${sources[0]}" \
   -o "$build_dir/problem" || exit $?
 "$build_dir/problem"
